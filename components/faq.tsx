@@ -3,56 +3,57 @@ import Image from "next/image";
 const faqs = [
   {
     q: "Combien ça coûte ?",
-    a: "Chaque projet est sur-mesure, donc le prix dépend de vos process et de la complexité à automatiser. On commence toujours par un audit gratuit qui chiffre le temps que vous pouvez récupérer — vous recevez un devis clair ensuite, sans engagement.",
+    a: "Chaque projet est sur mesure. On commence par un audit gratuit qui chiffre le temps récupérable, puis vous recevez un devis clair, sans engagement.",
   },
   {
     q: "Nos données sortent de l'entreprise ?",
-    a: "Non. Vos données sont traitées directement sur vos serveurs et restent chez vous, et aucune donnée n'est envoyée à une IA externe. La confidentialité est au cœur de notre approche, en particulier pour les secteurs sensibles (juridique, finance).",
+    a: "Non. Vos données sont traitées sur vos serveurs et restent chez vous. Aucune n'est envoyée à une IA externe.",
   },
   {
     q: "Il faut changer nos logiciels ?",
-    a: "Non. On peut créer des logiciels sur-mesure, mais toujours conçus pour s'intégrer à la logique exacte de vos outils actuels. Et on forme vos équipes pour qu'elles soient opérationnelles dès la mise en place.",
+    a: "Non. Nos automatisations s'intègrent à vos outils actuels, et on forme vos équipes dès la mise en place.",
   },
   {
     q: "On est trop petits ?",
-    a: "Non. On automatise aussi bien une tâche répétitive isolée qu'un process métier complet. Si vous perdez du temps sur du manuel, il y a de la valeur à récupérer, quelle que soit votre taille.",
+    a: "Non. Qu'il s'agisse d'une tâche isolée ou d'un process complet : s'il vous coûte du temps, il y a de la valeur à récupérer.",
   },
   {
     q: "Combien de temps avant de voir un résultat ?",
-    a: "L'audit prend 45 minutes. Selon la complexité, la mise en place va de quelques jours à quelques semaines. Vous voyez le gain de temps dès la mise en production.",
+    a: "L'audit prend 45 minutes. Selon la complexité, la mise en place prend de quelques jours à quelques semaines. Le gain est visible dès la mise en production.",
   },
   {
     q: "Qui maintient l'automatisation ensuite ?",
-    a: "Nous. Le suivi est inclus dans le devis : vous gardez un interlocuteur dédié et un accompagnement continu. On ajuste tant que les résultats ne sont pas au rendez-vous.",
+    a: "Nous. Le suivi est inclus : un interlocuteur dédié, et on ajuste tant que les résultats ne sont pas là.",
   },
   {
     q: "Et si l'IA se trompe ?",
-    a: "Nos automatisations intègrent des points de validation humaine là où ça compte. Vos règles métier sont appliquées à chaque fois, et un humain garde le contrôle sur les décisions sensibles — vous n'automatisez jamais à l'aveugle.",
+    a: "Nos automatisations incluent des points de validation humaine là où ça compte. Un humain garde toujours la main sur les décisions sensibles.",
   },
   {
     q: "Et si ça ne marche pas ?",
-    a: "On teste l'automatisation sur vos vrais dossiers avant de la mettre en production, et on garantit le résultat. L'audit étant gratuit et sans engagement, vous savez exactement à quoi vous attendre avant de vous lancer.",
+    a: "On teste l'automatisation sur vos vrais dossiers avant la mise en production, et on garantit le résultat.",
   },
 ];
 
 export default function Faq() {
   return (
     <section
+      id="faq"
       data-rope-section
-      className="border-t border-[#1B3A5B]/12 bg-white px-16 pt-[130px] pb-[150px] font-[family-name:var(--font-instrument)] text-[#1d2d40]"
+      className="border-t border-[#1B3A5B]/12 bg-white px-5 pt-14 pb-14 font-[family-name:var(--font-body)] text-[#1d2d40] sm:px-8 md:px-16 md:pt-20 md:pb-[88px]"
     >
       <div className="mx-auto max-w-[1180px]">
         <div className="flex items-start justify-between gap-12">
           <div className="flex flex-col items-start gap-5">
-            <span data-reveal className="text-[13px] font-semibold tracking-[0.16em] text-[#C2703D] uppercase">
+            <span data-reveal className="text-[13px] font-semibold tracking-[0.16em] text-[#0369a1] uppercase">
               FAQ
             </span>
             <h2
               data-reveal
               style={{ transitionDelay: "0.08s" }}
-              className="m-0 max-w-[780px] text-balance font-[family-name:var(--font-newsreader)] text-[52px] leading-[1.12] font-normal tracking-[-0.01em] text-[#1B3A5B]"
+              className="m-0 max-w-[780px] text-balance font-[family-name:var(--font-heading)] text-[28px] leading-[1.2] font-bold tracking-[-0.01em] text-[#1B3A5B] sm:text-[34px] md:text-[40px] md:leading-[1.15]"
             >
-              Objections. <em className="text-[#C2703D] italic">Les questions qu&apos;on nous pose avant de signer.</em>
+              Objections. <em className="font-extrabold text-[#0369a1] not-italic">Vos questions, avant de signer.</em>
             </h2>
           </div>
           <Image
@@ -65,7 +66,7 @@ export default function Faq() {
           />
         </div>
 
-        <div className="rc-faq-grid mt-[72px] grid gap-x-16 gap-y-0" style={{ gridTemplateColumns: "1fr 1fr" }}>
+        <div className="rc-faq-grid mt-9 grid gap-x-16 gap-y-0 md:mt-12" style={{ gridTemplateColumns: "1fr 1fr" }}>
           {faqs.map((item, i) => (
             <div
               key={item.q}
@@ -75,10 +76,10 @@ export default function Faq() {
             >
               <button
                 type="button"
-                className="rc-faq-btn flex w-full cursor-pointer items-center justify-between gap-6 border-0 bg-transparent py-[26px] text-left font-[inherit]"
+                className="rc-faq-btn flex w-full cursor-pointer items-center justify-between gap-6 border-0 bg-transparent py-5 text-left font-[inherit]"
                 aria-expanded="false"
               >
-                <span className="rc-q font-[family-name:var(--font-newsreader)] text-[23px] leading-[1.3] text-[#1B3A5B] transition-colors duration-300">
+                <span className="rc-q font-[family-name:var(--font-heading)] text-[19px] font-semibold leading-[1.3] text-[#1B3A5B] transition-colors duration-300">
                   {item.q}
                 </span>
                 <svg
@@ -87,7 +88,7 @@ export default function Faq() {
                   height="18"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#C2703D"
+                  stroke="#0369a1"
                   strokeWidth="1.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -97,7 +98,7 @@ export default function Faq() {
               </button>
               <div className="rc-a">
                 <div>
-                  <p className="m-0 text-pretty py-0 pr-10 pb-7 pl-0 text-[15.5px] leading-[1.7] text-[#1B3A5B]/62">
+                  <p className="m-0 text-pretty py-0 pr-10 pb-5 pl-0 text-[15px] leading-[1.6] text-[#1B3A5B]/70">
                     {item.a}
                   </p>
                 </div>

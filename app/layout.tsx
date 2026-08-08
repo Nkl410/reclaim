@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
-import { Newsreader, Instrument_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, Instrument_Sans } from "next/font/google";
+import Footer from "@/components/footer";
+import CookieBanner from "@/components/cookie-banner";
 import "./globals.css";
 
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
+const heading = Plus_Jakarta_Sans({
+  variable: "--font-heading",
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["500", "600", "700", "800"],
 });
 
-const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument-sans",
+const body = Instrument_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Reclaim — On vous rend votre temps",
+  title: "Reclaim · Solutions IA sur mesure, on vous rend votre temps",
   description:
-    "Reclaim automatise votre travail — de la gestion du CRM et des relances clients jusqu'à l'extraction de données PDF et vos processus financiers les plus complexes.",
+    "Reclaim utilise l'intelligence artificielle pour automatiser vos tâches répétitives, de la relance client à l'extraction de documents, et vous rendre du temps chaque semaine.",
 };
 
 export default function RootLayout({
@@ -27,8 +28,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${newsreader.variable} ${instrumentSans.variable}`}>
-      <body className="bg-[#14304d] text-[#efe7d6] antialiased">{children}</body>
+    <html lang="fr" className={`${heading.variable} ${body.variable}`}>
+      <body className="bg-[#14304d] text-[#efe7d6] antialiased">
+        {children}
+        <Footer />
+        <CookieBanner />
+      </body>
     </html>
   );
 }

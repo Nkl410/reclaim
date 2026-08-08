@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-newsreader: var(--font-newsreader);
-  --font-instrument: var(--font-instrument-sans);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
 }
 
 html,
@@ -12,10 +12,26 @@ body {
   background: #14304d;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 @layer base {
   a {
     color: #efe7d6;
     text-decoration: none;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #3fa9f5;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  label:has(input:focus-visible) {
+    outline: 2px solid #3fa9f5;
+    outline-offset: 2px;
   }
 }
 
@@ -35,10 +51,10 @@ body {
 @keyframes rc-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(180, 113, 58, 0.4);
+    box-shadow: 0 0 0 0 rgba(63, 169, 245, 0.4);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(180, 113, 58, 0);
+    box-shadow: 0 0 0 6px rgba(63, 169, 245, 0);
   }
 }
 .rc-pulse-dot {
@@ -74,8 +90,8 @@ body {
     border-color 0.6s ease;
 }
 .rc-step.is-active .rc-card {
-  box-shadow: 0 24px 56px rgba(194, 112, 61, 0.16) !important;
-  border-color: rgba(194, 112, 61, 0.4) !important;
+  box-shadow: 0 24px 56px rgba(3, 105, 161, 0.16) !important;
+  border-color: rgba(3, 105, 161, 0.4) !important;
   transform: scale(1.015);
 }
 .rc-num,
@@ -84,7 +100,7 @@ body {
 }
 .rc-step.is-active .rc-num,
 .rc-step.is-active .rc-step-title {
-  color: #c2703d !important;
+  color: #0369a1 !important;
 }
 .rc-node {
   transition:
@@ -92,11 +108,11 @@ body {
     box-shadow 0.6s ease;
 }
 .rc-step.is-past .rc-node {
-  background: #c2703d !important;
+  background: #0369a1 !important;
 }
 .rc-step.is-active .rc-node {
-  background: #c2703d !important;
-  box-shadow: 0 0 0 4px rgba(194, 112, 61, 0.18) !important;
+  background: #0369a1 !important;
+  box-shadow: 0 0 0 4px rgba(3, 105, 161, 0.18) !important;
 }
 
 .rc-robot-col {
@@ -104,6 +120,12 @@ body {
 }
 @media (max-width: 1020px) {
   .rc-robot-col {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .rc-step-panel {
     display: none;
   }
 }
@@ -125,7 +147,7 @@ body {
   transform: rotate(180deg);
 }
 .rc-faq.is-open .rc-q {
-  color: #c2703d;
+  color: #0369a1;
 }
 .rc-faq .rc-a {
   display: grid;
@@ -157,7 +179,7 @@ body {
 }
 .rc-input:focus {
   outline: none;
-  border-color: rgba(216, 142, 74, 0.75);
+  border-color: rgba(63, 169, 245, 0.75);
   background: rgba(10, 26, 44, 0.55);
 }
 

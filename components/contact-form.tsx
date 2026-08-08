@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -45,8 +46,8 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex flex-col gap-3 rounded-[10px] border border-white/12 bg-[#0a1a2c]/42 p-10 px-[42px] backdrop-blur-[10px]">
-        <h3 className="m-0 font-[family-name:var(--font-newsreader)] text-2xl font-normal text-[#f2ead9]">
+      <div className="flex flex-col gap-3 rounded-[10px] border border-white/12 bg-[#0a1a2c]/42 p-6 px-6 backdrop-blur-[10px] sm:p-8 sm:px-8 md:p-10 md:px-[42px]">
+        <h3 className="m-0 font-[family-name:var(--font-heading)] text-2xl font-bold text-[#f2ead9]">
           Merci, c&apos;est envoyé.
         </h3>
         <p className="m-0 text-[15.5px] leading-[1.6] text-[#efe7d6]/72">
@@ -62,7 +63,7 @@ export default function ContactForm() {
       style={{ transitionDelay: "0.12s" }}
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-[18px] rounded-[10px] border border-white/12 bg-[#0a1a2c]/42 p-10 px-[42px] backdrop-blur-[10px]"
+      className="flex flex-col gap-[18px] rounded-[10px] border border-white/12 bg-[#0a1a2c]/42 p-6 px-6 backdrop-blur-[10px] sm:p-8 sm:px-8 md:p-10 md:px-[42px]"
     >
       <label className="flex flex-col gap-[9px]">
         <span className="text-xs font-semibold tracking-[0.14em] text-[#efe7d6]/50 uppercase">Nom et prénom</span>
@@ -72,7 +73,7 @@ export default function ContactForm() {
           name="nom"
           placeholder="Claire Béranger"
         />
-        {errors.nom && <span className="text-xs text-[#e8bd8a]">{errors.nom}</span>}
+        {errors.nom && <span className="text-xs text-[#3fa9f5]">{errors.nom}</span>}
       </label>
       <label className="flex flex-col gap-[9px]">
         <span className="text-xs font-semibold tracking-[0.14em] text-[#efe7d6]/50 uppercase">Entreprise</span>
@@ -82,7 +83,7 @@ export default function ContactForm() {
           name="entreprise"
           placeholder="Perrin & Vasseur"
         />
-        {errors.entreprise && <span className="text-xs text-[#e8bd8a]">{errors.entreprise}</span>}
+        {errors.entreprise && <span className="text-xs text-[#3fa9f5]">{errors.entreprise}</span>}
       </label>
       <label className="flex flex-col gap-[9px]">
         <span className="text-xs font-semibold tracking-[0.14em] text-[#efe7d6]/50 uppercase">Email professionnel</span>
@@ -92,7 +93,7 @@ export default function ContactForm() {
           name="email"
           placeholder="claire@perrinvasseur.fr"
         />
-        {errors.email && <span className="text-xs text-[#e8bd8a]">{errors.email}</span>}
+        {errors.email && <span className="text-xs text-[#3fa9f5]">{errors.email}</span>}
       </label>
       <label className="flex flex-col gap-[9px]">
         <span className="text-xs font-semibold tracking-[0.14em] text-[#efe7d6]/50 uppercase">
@@ -104,7 +105,7 @@ export default function ContactForm() {
           rows={4}
           placeholder="Classer les pièces reçues par mail et les saisir dans notre logiciel comptable, environ 400 par mois."
         />
-        {errors.tache && <span className="text-xs text-[#e8bd8a]">{errors.tache}</span>}
+        {errors.tache && <span className="text-xs text-[#3fa9f5]">{errors.tache}</span>}
       </label>
       <button
         type="submit"
@@ -117,15 +118,15 @@ export default function ContactForm() {
         </svg>
       </button>
       {status === "error" && (
-        <p className="m-0 text-[13px] text-[#e8bd8a]">
+        <p className="m-0 text-[13px] text-[#3fa9f5]">
           Une erreur est survenue, merci de réessayer dans un instant.
         </p>
       )}
       <p className="m-0 text-[12.5px] leading-[1.6] text-[#efe7d6]/50">
         Vos informations servent uniquement à préparer l&apos;appel.{" "}
-        <a href="#" className="text-[#e8bd8a]/90 underline underline-offset-[3px]">
+        <Link href="/politique-de-confidentialite" className="text-[#3fa9f5]/90 underline underline-offset-[3px]">
           Voir la politique de confidentialité
-        </a>
+        </Link>
         .
       </p>
     </form>
